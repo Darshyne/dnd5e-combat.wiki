@@ -3,7 +3,7 @@
 *[Version française](Vision-et-ouie)*
 
 DAS · Core judges **who sees whom** and **who hears whom**, for the rules (targeting, Advantage and Disadvantage, Search, Hide) and on
-each player's screen. This page describes what it does from version **0.281.0**.
+each player's screen. This page describes what it does from version **0.282.1**.
 
 Everything here needs the **"Simulated vision"** setting (Vision and stealth tab, on by default). Turned off, Blinded and Invisible
 keep their flat effect and the engine judges nothing.
@@ -14,7 +14,7 @@ For each creature, the observer is in one of three cases:
 
 | Case | On screen | For the rules |
 |---|---|---|
-| **Seen** | The token, sharp (or outlined by the sense that perceives it: blindsight, tremorsense…) | Normal targeting |
+| **Seen** | The token, sharp (or outlined by the sense that perceives it: blindsight, tremorsense…; **tinted red** when only Devil's Sight sees it) | Normal targeting |
 | **Heard, not seen** | A wavy blue outline and a **small ear** on the token; on hover: "Heard, not seen (Disadvantage)" | Can be targeted, with Disadvantage. Spells that need "a creature you can see" are refused |
 | **Neither** | Nothing | Cannot be targeted |
 
@@ -46,8 +46,15 @@ A creature is heard unless:
 | Sense All, Sense Invisibility (Foundry modes) | Yes | Yes | Yes |
 
 **Devil's Sight** is its own detection mode, granted by the invocation (identifier `devils-sight`): the warlock sees normally in
-darkness, magical or not, within 120 ft, and targets those creatures with no restriction (Hex included). It does not see an
-Invisible creature, nor through fog.
+darkness, magical or not, within 120 ft (36 m on a metric scene), and targets those creatures with no restriction (Hex included).
+It does not see an Invisible creature, nor through fog. No effect needs to be added by hand: the engine reads the invocation itself.
+
+On screen, a creature seen **only** through Devil's Sight (in Darkness, from inside or from outside the area) is drawn above the
+darkness, **tinted red with a thin dark red outline**. A sharp token in its usual colours means normal sight sees it; a red one means
+the warlock sees it thanks to the invocation. In light, nothing changes.
+
+From the **Ethereal Plane**, sight is limited to 60 ft: an ethereal warlock sees a creature in Darkness within that distance (tinted
+red), not beyond.
 
 **Daylight** dispels the Darkness it touches.
 

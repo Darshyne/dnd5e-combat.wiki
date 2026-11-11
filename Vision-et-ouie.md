@@ -3,7 +3,7 @@
 *[English version](Vision-and-hearing)*
 
 DAS · Core juge **qui voit qui** et **qui entend qui**, pour les règles (ciblage, Avantage et Désavantage, Chercher, Se cacher) et
-sur l'écran de chaque joueur. Cette page décrit ce qu'il fait à partir de la version **0.281.0**.
+sur l'écran de chaque joueur. Cette page décrit ce qu'il fait à partir de la version **0.282.1**.
 
 Tout ceci demande le réglage **« Vision simulée »** (onglet Vision et furtivité, allumé par défaut). Éteint, Aveuglé et Invisible
 gardent leur effet forfaitaire et le moteur ne juge rien.
@@ -14,7 +14,7 @@ Pour chaque créature, l'observateur est dans l'un de trois cas :
 
 | Cas | À l'écran | Pour les règles |
 |---|---|---|
-| **Vu** | Le token, net (ou souligné par le sens qui le perçoit : vision aveugle, vibrations…) | Ciblage normal |
+| **Vu** | Le token, net (ou souligné par le sens qui le perçoit : vision aveugle, vibrations… ; **teinté de rouge** quand seule la Vision du diable le voit) | Ciblage normal |
 | **Entendu, pas vu** | Un contour bleu ondulant et une **petite oreille** sur le token ; au survol : « Entendu, pas vu (Désavantage) » | Ciblable, avec Désavantage. Les sorts qui visent « une créature que vous pouvez voir » sont refusés |
 | **Ni l'un ni l'autre** | Rien | Inciblable |
 
@@ -46,8 +46,16 @@ Une créature est entendue, sauf si :
 | Sense All, Sense Invisibility (modes de Foundry) | Oui | Oui | Oui |
 
 La **Vision du diable** est un mode de détection à part entière, donné par la manifestation (identifiant `devils-sight`) : l'occultiste
-voit normalement dans les ténèbres, magiques ou non, à 120 ft, et cible ces créatures sans restriction (Maléfice compris). Il ne voit
-pas une créature Invisible, ni à travers une brume.
+voit normalement dans les ténèbres, magiques ou non, à 120 ft (36 m sur une scène en mètres), et cible ces créatures sans restriction
+(Maléfice compris). Il ne voit pas une créature Invisible, ni à travers une brume. Aucun effet n'est à ajouter à la main : le moteur
+lit la manifestation tout seul.
+
+À l'écran, une créature vue **seulement** grâce à la Vision du diable (dans des Ténèbres, depuis l'intérieur ou l'extérieur de la
+zone) est dessinée par-dessus l'obscurité, **teintée de rouge avec un fin liseré rouge sombre**. Un token net, dans ses couleurs
+habituelles, est vu par la vue normale ; un token rouge, l'occultiste le voit grâce à la manifestation. Dans la lumière, rien ne change.
+
+Depuis le **plan Éthéré**, la vue est limitée à 60 ft : un occultiste éthéré voit une créature dans des Ténèbres jusqu'à cette
+distance (teintée de rouge), pas au-delà.
 
 **Lumière du jour** dissipe les Ténèbres qu'elle touche.
 
